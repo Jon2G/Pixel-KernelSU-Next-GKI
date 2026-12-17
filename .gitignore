@@ -1,0 +1,22 @@
+# Kernel build output
+out/
+*.img
+*.zip
+boot*.img
+init_boot*.img
+vendor_boot*.img
+dtbo*.img
+Image*
+vmlinux*
+System.map
+.config.old
+*.ko
+*.o
+*.cmd
+# Local toolchains and sources
+toolchain/
+kernel-src/
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
