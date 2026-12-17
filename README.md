@@ -12,7 +12,8 @@ This repository is the single place for:
 
 Kernel binaries are **not** committed to git. They live as assets on
 [GitHub Releases](https://github.com/Jon2G/Pixel-KernelSU-Next-GKI/releases),
-one release per build, tagged by kernel version and build date.
+one release per build, tagged `v<kernel>-ksu<version>-susfs<version>`
+(for example `v6.6.57-ksu1.0.1-susfs1.5.5`).
 
 ## Documentation
 
