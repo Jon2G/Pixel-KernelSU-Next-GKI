@@ -32,8 +32,9 @@ kernel for that patch level.
 1. Prepare the host and sync `common-android16-6.12-sp` pinned to the stock
    kernel commit. See [docs/build-guide.md](docs/build-guide.md).
 2. Integrate KernelSU-Next, SUSFS, `configs/ksu.fragment`, the stock banner
-   pins, and the `protected_module_names_list` fix. See
-   [docs/patches-and-config.md](docs/patches-and-config.md).
+   pins, and the `protected_module_names_list` fix via
+   [patches/](patches/) (apply order in [patches/README.md](patches/README.md)).
+   Details: [docs/patches-and-config.md](docs/patches-and-config.md).
 3. Build with Kleaf using `--lto=none` (required to keep Rust/binder/ashmem
    enabled):
 
@@ -46,6 +47,11 @@ kernel for that patch level.
    `fastboot boot`, and flash `boot` on the active slot only. See
    [docs/flashing-and-recovery.md](docs/flashing-and-recovery.md).
 5. Verify root and SUSFS after boot using `scripts/verify-device.sh`.
+
+## Agent / rebuild entry points
+
+- [AGENTS.md](AGENTS.md) — hard flash/build agreements for future agents
+- [patches/](patches/) — reviewed apply-order diffs for `common/` and KernelSU-Next (`patches/README.md`)
 
 ## Documentation
 

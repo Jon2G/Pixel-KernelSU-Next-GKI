@@ -1,0 +1,24 @@
+---
+description: Hard safety rules for Pixel 11 Pro XL (kodiak) KernelSU-Next GKI builds and flashing
+alwaysApply: true
+---
+
+# kodiak GKI safety
+
+Read and follow [AGENTS.md](../../AGENTS.md). Non-negotiable rules:
+
+- Device: **Pixel 11 Pro XL (`kodiak`) only**. Never flash `cubs` / `grizzly` /
+  `yogi`, and never flash `mustang` (Pixel 10) images or the Pixel 10
+  `susfs4ksu` v2.3.0 module on kodiak.
+- Flash **`boot` on the active slot only**. Never `set_active`, never flash
+  `vbmeta`, never `--disable-verity` / `--disable-verification`, never flash
+  bootloader / radio / `init_boot` / `vendor_boot` / `vendor_kernel_boot`,
+  never run `flash-all.sh` or `fastboot -w update`.
+- Always `fastboot boot` and confirm stock uname + `CONFIG_KSU=y` before
+  writing `boot`. Keep the stock uname banner; do not spoof `/proc/config.gz`.
+- Build with `--lto=none` only. Do not edit `common/init/Kconfig` or
+  `common/modules.bzl` to work around thin LTO.
+- Wi-Fi fix: remove `protected_module_names_list` from `kernel_aarch64` only.
+- Keep `out/` on ext4. Do not commit binaries, dumps, or the spoofed manager
+  APK. Do not change git config.
+- Prefer `docs/` and `patches/` in this repo over rediscovering fixes.

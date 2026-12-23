@@ -12,7 +12,7 @@
 - Upstream repo: `https://gitlab.com/simonpunk/susfs4ksu.git`
 - Branch / commit: `gki-android16-6.12-dev` @ `c17228c8`
 - `SUSFS_VERSION`: `v2.4.0` (compiled into `fs/susfs.c` / `include/linux/susfs.h`)
-- Do **not** install the Pixel 10 userspace `susfs4ksu` module zip (`v2.3.0-R28`) on `kodiak`; no userspace SUSFS module is currently installed on `kodiak`. TODO: track when a `v2.4.0`-compatible userspace module is built or adopted.
+- Do **not** install the Pixel 10 userspace `susfs4ksu` module zip (`v2.3.0-R28`) on `kodiak`; no userspace SUSFS module is currently installed on `kodiak`. A `v2.4.0`-compatible userspace module has not been adopted yet (known open).
 
 ## Kernel configuration
 
@@ -133,10 +133,17 @@ in `KernelSU-Next/kernel/`:
   match the 6.12 call sites; align `ksu_handle_sys_read(unsigned int fd)`.
 - **`ksu_late_loaded`:** restored; `ksu_app_profile_init`: not restored.
 
-TODO: export clean, reviewed `.patch` files for the `KernelSU-Next` bridge and
-`common/` manual fixes (currently stored only in the local working trees, 2,125
-insertions across 32 files in `common/` and 626 insertions / 671 deletions
-across 28 files in `KernelSU-Next/`).
+Reviewed `.patch` files live in [`patches/`](../patches/) (apply order and base
+commits in [`patches/README.md`](../patches/README.md)):
+
+1. `0001-common-ksu-fragment-and-wifi-protect-list.patch`
+2. `0002-common-susfs-gki-6.12.patch`
+3. `0003-common-stock-banner-pins.patch`
+4. `0004-kernelsu-next-susfs-bridge-v3.4.2.patch`
+
+Copy [`configs/ksu.fragment`](../configs/ksu.fragment) into
+`common/arch/arm64/configs/ksu.fragment` before applying `0001` (the fragment
+file itself is not embedded in the patch).
 
 ### Files intentionally left unchanged
 

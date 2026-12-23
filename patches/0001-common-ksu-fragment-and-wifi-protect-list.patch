@@ -1,0 +1,40 @@
+diff --git a/common/BUILD.bazel b/common/BUILD.bazel
+index 42a282807..22ed659b8 100644
+--- a/common/BUILD.bazel
++++ b/common/BUILD.bazel
+@@ -262,6 +262,7 @@ common_kernel(
+     ddk_headers_archive = ":kernel_aarch64_ddk_headers_archive",
+     ddk_module_headers = [":all_headers_aarch64"],
+     defconfig = "arch/arm64/configs/gki_defconfig",
++    post_defconfig_fragments = ["arch/arm64/configs/ksu.fragment"],
+     extra_dist = [
+         ":test_mappings_zip",
+         ":tests_zip_arm64",
+@@ -275,7 +276,6 @@ common_kernel(
+     make_goals = _GKI_AARCH64_MAKE_GOALS,
+     makefile = ":Makefile",
+     module_implicit_outs = get_gki_modules_list("arm64") + get_kunit_modules_list("arm64"),
+-    protected_module_names_list = ":gki_aarch64_protected_module_names",
+     system_dlkm_extra_archive_files = [":generate_gki_module_info_arm64"],
+     trim_nonlisted_kmi = True,
+     visibility = ["//visibility:public"],
+diff --git a/common/drivers/Kconfig b/common/drivers/Kconfig
+index 7bdad836f..8b7e750f5 100644
+--- a/common/drivers/Kconfig
++++ b/common/drivers/Kconfig
+@@ -245,4 +245,5 @@ source "drivers/cdx/Kconfig"
+ 
+ source "drivers/dpll/Kconfig"
+ 
++source "drivers/kernelsu/Kconfig"
+ endmenu
+diff --git a/common/drivers/Makefile b/common/drivers/Makefile
+index 45d1c3e63..ecac01f87 100644
+--- a/common/drivers/Makefile
++++ b/common/drivers/Makefile
+@@ -195,3 +195,5 @@ obj-$(CONFIG_CDX_BUS)		+= cdx/
+ obj-$(CONFIG_DPLL)		+= dpll/
+ 
+ obj-$(CONFIG_S390)		+= s390/
++
++obj-$(CONFIG_KSU) += kernelsu/

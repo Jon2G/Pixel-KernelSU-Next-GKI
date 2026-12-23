@@ -118,7 +118,8 @@ adb shell cmd wifi status | head -n 2
 Also verify manually:
 
 - KernelSU-Next manager reports `Working`, `BUILT-IN (GKI2)`, and expected KSU/SUSFS versions.
-- Wi-Fi connects (and confirm mobile data once a SIM is present — TODO: mobile data not yet verified on `CP4A.261105.040.D1`).
+- Wi-Fi connects. Mobile data on `CP4A.261105.040.D1` is still **unverified**
+  (no SIM during post-wipe checks).
 - If using root shell checks: `adb shell` (uid 2000) does not expose `/system/bin/su`; grant root through the manager or check via a granted app / `ksud`.
 
 ## Recovery / rollback
@@ -134,6 +135,7 @@ fastboot reboot
 Do not restore an older build's `boot.img` after a bootloader update. Keep the
 previous known-good release asset downloaded before testing a new build.
 
-TODO: document hardware key combo / recovery steps if `adb` is unreachable
-during a bootloop, and confirm whether AshLooper (`AshReXcue`) triggers
-automatically before falling back to `fastboot`.
+Bootloop entry when `adb` is unreachable: hold **Power + Volume Down** to enter
+`fastboot`, then flash the matching stock `boot.img` on the active slot (see
+Recovery below). Whether AshLooper (`AshReXcue`) triggers automatically before
+that fallback on `kodiak` is still **unverified**.

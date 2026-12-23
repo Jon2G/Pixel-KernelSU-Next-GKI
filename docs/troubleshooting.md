@@ -59,7 +59,7 @@ Do **not** install:
   - LibrePods fails the "Bluetooth icon handler" hook in Settings.
 - **LSPosed scope pruning:** LSPosed drops scopes for apps not installed on the target device (e.g., Reddit under ReVanced Xposed).
 
-### Migration items still open (TODO)
+### Migration items still open
 
 - Install missing superuser apps if needed (`logfox`, `rk.taskmanager`, Root Explorer, `adbwifi`, Termux) and rerun `profiles --apply`.
 - Re-add dropped LSPosed scopes (e.g., Reddit) after installing target apps.
@@ -78,11 +78,11 @@ the new patch level:
 
 ## Bootloop recovery
 
-1. Hold Power + Volume Down (TODO: confirm exact button timing on `kodiak`) to enter `fastboot`.
+1. Hold Power + Volume Down to enter `fastboot` (exact hold timing on `kodiak` not separately timed beyond the usual Pixel combo).
 2. Check active slot (`fastboot getvar current-slot`) — do **not** run `set_active`.
 3. Flash the matching stock `boot.img` to the active slot:
    ```bash
    fastboot flash boot "$WORK_DIR/boot-stock-<build>.img"
    fastboot reboot
    ```
-4. If a module caused the bootloop rather than the kernel, wait for AshLooper or boot to Safe Mode / disable modules under `/data/adb/modules/` before reflashing. TODO: verify safe-mode module disabling behavior on `kodiak`.
+4. If a module caused the bootloop rather than the kernel, wait for AshLooper or boot to Safe Mode / disable modules under `/data/adb/modules/` before reflashing. AshLooper safe-mode timing on `kodiak` is still **unverified**.

@@ -11,6 +11,9 @@ reference builds, see [docs/history.md](docs/history.md).
 - Migrated local Pixel 11 Pro XL (`kodiak`) build notes, config fragment
   (`configs/ksu.fragment`), flashing/recovery guide, troubleshooting log, build
   history, and sanitized helper scripts into the repository.
+- Added `AGENTS.md` / `.cursor/rules/ksu-gki-safety.mdc`, filled reproducible
+  build TODOs (repo init, magiskboot repack, `extract-ikconfig`), and exported
+  reviewed `patches/` for common + KernelSU-Next.
 
 ## v6.12.81-ksu3.4.2-susfs2.4.0 — 2026-11-14 (pending release upload)
 
