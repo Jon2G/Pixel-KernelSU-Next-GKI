@@ -1,8 +1,0 @@
-# LSPosed module apps whose own settings (shared_prefs, databases) are copied by `appdata`.
-# Settings stored through LSPosed remote preferences live in modules_config.db (restore lspd).
-
-com.js.nowakelock
-io.github.chsbuffer.revancedxposed
-me.aap.fermata.auto.dear.google.why
-me.kavishdevar.librepods
-ps.reso.instaeclipse

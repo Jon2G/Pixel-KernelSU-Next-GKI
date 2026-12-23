@@ -1,7 +1,0 @@
-# id|regex on installer output|key to send (VOLUMEUP or VOLUMEDOWN)
-#
-# Installer prompts read volume keys with getevent. Unanswered prompts time out to their
-# default. AshLooper's partition backup defaults to YES and dumps persist/efs/modem
-# (IMEI data) into /sdcard/Download, so answer NO.
-
-AshLooper|\(5/5\) Backup important partitions|VOLUMEDOWN

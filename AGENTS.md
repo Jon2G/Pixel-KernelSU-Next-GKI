@@ -41,6 +41,16 @@ re-discovering fixes from local workarea notes.
 - Wi-Fi fix: remove `protected_module_names_list` from the `kernel_aarch64`
   target in `common/BUILD.bazel` only. Leave other targets alone.
 
+### Modules / backup
+
+- **Do not** implement or maintain root-module backup, library export, or
+  module reinstall tooling in this repo. That belongs to
+  [RootModuleVault](https://github.com/Jon2G/RootModuleVault) (desktop ADB
+  module library + restore). Keep this repo focused on GKI kernel build,
+  patch, flash, and verify.
+- Still document kernel-relevant module gotchas (e.g. do not install Pixel 10
+  `susfs4ksu` v2.3.0 on `kodiak`) in `docs/troubleshooting.md`.
+
 ### Repo hygiene
 
 - Do not commit binaries (`*.img`, `Image`, `*.ko`), device dumps, serials, or

@@ -22,3 +22,4 @@ Read and follow [AGENTS.md](../../AGENTS.md). Non-negotiable rules:
 - Keep `out/` on ext4. Do not commit binaries, dumps, or the spoofed manager
   APK. Do not change git config.
 - Prefer `docs/` and `patches/` in this repo over rediscovering fixes.
+- Do not add root-module backup/export tooling here; that is RootModuleVault.

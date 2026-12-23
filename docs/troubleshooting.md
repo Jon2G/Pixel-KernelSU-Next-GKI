@@ -30,41 +30,36 @@
 
 ## Modules, KernelSU-Next, and LSPosed
 
+Module library backup and reinstall across devices is handled by
+[RootModuleVault](https://github.com/Jon2G/RootModuleVault), not this repo.
+
 ### Modules verified working on `kodiak` (2026-11-14)
 
-Migrated with `scripts/migrate-ksu.sh` (13 modules matching `versionCode` and enabled state):
-`AshLooper` (`10.1`), `mountify` (`v2.0.5`), `rezygisk` / Meow Zygisk (`v4`),
-`zygisk_lsposed` (`v2.2.1` / `7912`), `tricky_store` (`v1.4.1` / `248`),
-`hma_oss_zygisk` (`oss-175`), `duck-toolbox` (`0.2.2-Stable`), `Re-Malwack`
-(`v8.2`, keeps `skip_mount`), `deepdoze_enforcer` (`v3.5.2`),
-`universal-gms-doze` (`1.9.2`), `tcp_optimiser` (`2.5`),
-`BetterKnownInstalled` (`v1.4.0`), `stealthdebug` (`v1.0`).
+Confirmed after a Pixel 10 → Pixel 11 transfer (13 modules, matching
+`versionCode` / enabled state): `AshLooper` (`10.1`), `mountify` (`v2.0.5`),
+`rezygisk` / Meow Zygisk (`v4`), `zygisk_lsposed` (`v2.2.1` / `7912`),
+`tricky_store` (`v1.4.1` / `248`), `hma_oss_zygisk` (`oss-175`),
+`duck-toolbox` (`0.2.2-Stable`), `Re-Malwack` (`v8.2`, keeps `skip_mount`),
+`deepdoze_enforcer` (`v3.5.2`), `universal-gms-doze` (`1.9.2`),
+`tcp_optimiser` (`2.5`), `BetterKnownInstalled` (`v1.4.0`),
+`stealthdebug` (`v1.0`).
 
 Do **not** install:
 
 - `susfs4ksu` `v2.3.0-R28` (Pixel 10 module; mismatched with kernel SUSFS `v2.4.0`).
 
-### Known module / LSPosed gotchas
+### Known module / LSPosed gotchas (kernel-adjacent)
 
-- **AshLooper installer prompts:** all 5 volume-key prompts default to YES on timeout. Prompt 5 dumps `persist`/`efs`/`modem` (IMEI data) to `/sdcard/Download`. Answer prompt 5 with `VOLUMEDOWN` (`scripts/migrate-config/answers.map` automates this).
-- **LSPosed zip compression:** uses xz (zip method 95), which `unzip` cannot read. `scripts/migrate-ksu.sh` reads entries with Python `lzma`.
+- **AshLooper installer prompts:** all 5 volume-key prompts default to YES on timeout. Prompt 5 dumps `persist`/`efs`/`modem` (IMEI data) to `/sdcard/Download` — answer that prompt with `VOLUMEDOWN`.
 - **`selinux_hide` toggle:** `ksud feature set selinux_hide 1` returns `EAGAIN` ("no backup sepolicy available") when booted with the feature off. Run `ksud feature save` and reboot (`ksu_selinux_hide_running: 1` after reboot).
 - **`stealthdebug` ordering:** rewrites `adb`/USB properties every 2 seconds — install last. `adb` still works (`init.svc.adbd` reports `stopped`).
-- **LSPosed restored database APK paths:** `system_server` loads modules before `lspd` refreshes paths from the package manager. On the first boot after restoring `modules_config.db`, framework modules fail with "Failed to open APK"; they load normally from the **second** boot onward (`restore lspd` reboots twice).
-- **App data SELinux labels:** do **not** run `restorecon -RF` on restored app data — it drops per-app MLS categories (e.g., `c8,c259,...`) and breaks app reads. Copy the data directory's label with `chcon -R` instead.
-- **`settings.tar` permissions:** exclude directory entries when tarring `/data/adb` files so extracting does not alter `/data/adb` (`0700`) or module directory permissions.
-- **Re-Malwack `hagezi` source:** `hosts/pro.plus.txt` returned 404 upstream; the remaining sources still populate ~3.29M entries.
+- **LSPosed restored database APK paths:** `system_server` loads modules before `lspd` refreshes paths from the package manager. On the first boot after restoring `modules_config.db`, framework modules fail with "Failed to open APK"; they load normally from the **second** boot onward.
+- **App data SELinux labels:** do **not** run `restorecon -RF` on restored app data — it drops per-app MLS categories and breaks app reads. Use `chcon -R` with the data directory's existing label instead.
+- **Device-bound state:** Tricky Store keys/boot hash and `VerifiedBootHash` must be provisioned per device; never copy them across phones.
 - **LSPosed app errors seen on both Pixel 10 and Pixel 11 (not kernel bugs):**
   - Pixel Launcher Enhanced throws `NoSuchFieldError` / `NoSuchMethodError` on Pixel Launcher 907.
   - LibrePods fails the "Bluetooth icon handler" hook in Settings.
-- **LSPosed scope pruning:** LSPosed drops scopes for apps not installed on the target device (e.g., Reddit under ReVanced Xposed).
-
-### Migration items still open
-
-- Install missing superuser apps if needed (`logfox`, `rk.taskmanager`, Root Explorer, `adbwifi`, Termux) and rerun `profiles --apply`.
-- Re-add dropped LSPosed scopes (e.g., Reddit) after installing target apps.
-- HMA-OSS rules live in the HMA app's own data and are not copied by `migrate-ksu.sh`.
-- Device-bound state (Tricky Store keys/boot hash, `VerifiedBootHash`) must be provisioned per device and never copied across phones.
+- **LSPosed scope pruning:** LSPosed drops scopes for apps not installed on the target device.
 
 ## OTA survival
 

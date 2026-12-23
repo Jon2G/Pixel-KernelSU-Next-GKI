@@ -66,8 +66,9 @@ kernel for that patch level.
 ## Helper scripts
 
 - `scripts/verify-device.sh` — read-only post-boot verification via `adb`
-- `scripts/migrate-ksu.sh` — migrate KernelSU-Next modules, profiles, settings, and LSPosed state from an older rooted device (dry-run by default; requires `--apply`)
-- `scripts/migrate-config/` — template configuration files used by `migrate-ksu.sh`
+
+Root module backup / library / reinstall across devices is **not** part of this
+repo — use [RootModuleVault](https://github.com/Jon2G/RootModuleVault).
 
 ## What you must supply locally
 
@@ -75,7 +76,7 @@ kernel for that patch level.
 - Official Google factory zip and full OTA zip matching the installed patch level
 - Spoofed KernelSU-Next manager APK matching the built kernel version/UAPI
 - `magiskboot` (or equivalent boot image unpack/repack tool)
-- Device serial numbers exported via environment variables when using `scripts/`
+- Device serial when using `scripts/verify-device.sh` (`SERIAL=…`)
 
 ## Disclaimer
 
