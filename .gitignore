@@ -20,3 +20,7 @@ kernel-src/
 .vscode/
 .idea/
 .DS_Store
+# Migration export directories
+export-*/
+*.tar
+*.sha256

@@ -1,0 +1,25 @@
+# batch|id|source|ref
+#
+# source:
+#   local   ref = zip file name in the source device's /sdcard/Download
+#   url     zip from the module's updateJson (installed versionCode must match)
+#   repack  zip built from the installed folder on the source device; ref = space-separated excludes
+#   exclude ref = reason
+#
+# local and url fall back to repack when the versionCode does not match.
+# Batch 4 runs last: stealthdebug rewrites adb/USB properties every 2 seconds.
+
+1|AshLooper|local|AshReXcue BootLoop Protector-10.1.zip
+1|mountify|local|mountify.zip
+2|rezygisk|local|Meow Zygisk-v4.zip
+2|zygisk_lsposed|local|LSPosed-v2.2.1.zip
+2|tricky_store|repack|logs
+2|hma_oss_zygisk|local|HMA-OSS Zygisk-oss-175.zip
+3|duck-toolbox|local|Duck ToolBox-0.2.2-Stable.zip
+3|Re-Malwack|url|
+3|deepdoze_enforcer|local|DeepDoze-Enforcer-v3.5.2.zip
+3|universal-gms-doze|local|gms_1.9.2.zip
+3|tcp_optimiser|url|
+3|BetterKnownInstalled|repack|backup BetterKnownInstalled.log
+4|stealthdebug|repack|
+-|susfs4ksu|exclude|Older SuSFS userspace module (v2.3.0-R28) must not be installed on a v2.4.0 kernel

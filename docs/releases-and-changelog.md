@@ -6,24 +6,29 @@ never committed to git.
 ## Versioning
 
 - Release tags use the scheme `v<kernel>-ksu<version>-susfs<version>`
-  (for example `v6.6.57-ksu1.0.1-susfs1.5.5`), so the kernel, KernelSU Next, and SUSFS
-  versions are readable directly from the tag.
+  (for example `v6.12.81-ksu3.4.2-susfs2.4.0`), so the kernel, KernelSU-Next,
+  and SUSFS versions are readable directly from the tag.
 - One release per build, with the flashable artifact(s) attached.
 
 ## Each release includes
 
-- Kernel artifact(s) as release assets
+- Kernel artifact(s) as release assets (e.g., `new-boot-<build>.img` and SHA-256 checksum)
 - Kernel version, Android build / patch level it targets
-- KernelSU Next and SUSFS versions included
+- KernelSU-Next and SUSFS versions included
 - Changes since the previous build
 - Known issues
 
-## Changelog
+## Changelog and build history
 
-See [CHANGELOG.md](../CHANGELOG.md). Every release gets an entry there too,
-so the history is readable without opening each release page.
+See [CHANGELOG.md](../CHANGELOG.md) for release entries and
+[docs/history.md](history.md) for the full build history table, checksums, and
+earlier reference builds.
 
 ## Backfill
 
-- TODO(owner): upload previous kernel builds as releases, oldest first,
-  with whatever notes survive for each one.
+- TODO: upload `v6.12.81-ksu3.4.2-susfs2.4.0` (`new-boot-cp4a.261105.040.d1.img`,
+  sha256 `9ee0443911169c60ad8d0ef7955034e236649bd077bba872e79cc585f887d876`) as a
+  GitHub Release asset.
+- Note: the initial 2026-11-13 `kodiak` build (before the Wi-Fi fix) was
+  overwritten locally at the same filename and is no longer available as a
+  binary; it is documented in [docs/history.md](history.md).

@@ -1,0 +1,5 @@
+# id|file in the module dir|keys copied from the source device after install
+#
+# Counters, boot markers, and install dates are left to the module.
+
+AshLooper|settings.prop|mode threshold timeout stability_time extra_stability monitor_scripts whitelist
