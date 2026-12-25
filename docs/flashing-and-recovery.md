@@ -15,7 +15,9 @@
    recovery while on stock or a compatible kernel). Do not flash an older
    bootloader image.
    - Reference: the `CP4A.261105.040.D1` OTA switched active slot from `_a` to
-     `_b` and left bootloader on `spacecraft-17.4-16729013`.
+     `_b` (`spacecraft-17.4-16729013`).
+   - Reference: the `CP4A.261205.008.B2` OTA switched active slot from `_b` to
+     `_a` and promoted bootloader to `spacecraft-17.4-16778810` (`Total xfer: 2.00x`, zero wipe).
 2. Build and repack the matching kernel (`boot.img`) following
    [build-guide.md](build-guide.md).
 3. Test temporarily with `fastboot boot` before writing any partition.
@@ -118,7 +120,8 @@ adb shell cmd wifi status | head -n 2
 Also verify manually:
 
 - KernelSU-Next manager reports `Working`, `BUILT-IN (GKI2)`, and expected KSU/SUSFS versions.
-- Wi-Fi connects (and confirm mobile data once a SIM is present — TODO: mobile data not yet verified on `CP4A.261105.040.D1`).
+- Wi-Fi connects. Mobile data on `CP4A.261205.008.B2` is **verified** (`TELCEL` LTE band 66, voice + data `IN_SERVICE` with carrier aggregation on SIM slot 1).
+- Note: after a fresh reboot before the first lock-screen unlock (`State: RUNNING_LOCKED`), `am start` on the spoofed manager package may report `Activity class ... does not exist` until Direct Boot is unlocked.
 - If using root shell checks: `adb shell` (uid 2000) does not expose `/system/bin/su`; grant root through the manager or check via a granted app / `ksud`.
 
 ## Recovery / rollback
@@ -127,13 +130,14 @@ Flash the matching stock `boot.img` to the active slot only:
 
 ```bash
 adb reboot bootloader
-fastboot flash boot "$WORK_DIR/boot-stock-cp4a.261105.040.d1.img"
+fastboot flash boot "$WORK_DIR/boot-stock-cp4a.261205.008.b2.img"
 fastboot reboot
 ```
 
-Do not restore an older build's `boot.img` after a bootloader update. Keep the
+Do not restore `boot-stock-cp4a.261105.040.d1.img` after upgrading to bootloader `spacecraft-17.4-16778810`. Keep the
 previous known-good release asset downloaded before testing a new build.
 
-TODO: document hardware key combo / recovery steps if `adb` is unreachable
-during a bootloop, and confirm whether AshLooper (`AshReXcue`) triggers
-automatically before falling back to `fastboot`.
+Bootloop entry when `adb` is unreachable: hold **Power + Volume Down** to enter
+`fastboot`, then flash the matching stock `boot.img` on the active slot (see
+Recovery below). Whether AshLooper (`AshReXcue`) triggers automatically before
+that fallback on `kodiak` is still **unverified**.

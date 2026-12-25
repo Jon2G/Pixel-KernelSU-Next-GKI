@@ -10,9 +10,9 @@
 ## SUSFS
 
 - Upstream repo: `https://gitlab.com/simonpunk/susfs4ksu.git`
-- Branch / commit: `gki-android16-6.12-dev` @ `c17228c8`
+- Branch / commit: `gki-android16-6.12-dev` @ `c17228c8` (`64f93f0` also checked on Dec 25 — carries a 1,597-line `10_enable_susfs_for_ksu.patch` sync with Dec 13 `tiann/KernelSU` ahead of KernelSU-Next `v3.4.2`, so held at `c17228c8` until the next KernelSU-Next release)
 - `SUSFS_VERSION`: `v2.4.0` (compiled into `fs/susfs.c` / `include/linux/susfs.h`)
-- Do **not** install the Pixel 10 userspace `susfs4ksu` module zip (`v2.3.0-R28`) on `kodiak`; no userspace SUSFS module is currently installed on `kodiak`. TODO: track when a `v2.4.0`-compatible userspace module is built or adopted.
+- Do **not** install the Pixel 10 userspace `susfs4ksu` module zip (`v2.3.0-R28`) on `kodiak`. On `CP4A.261205.008.B2`, `susfs4ksu` `v2.4.0-R28` (`versionCode=105002028`) is installed and active (`status: ✅ SuS ඞ`).
 
 ## Kernel configuration
 
@@ -72,16 +72,16 @@ targets (`kernel_aarch64_16k`, `kernel_aarch64_autofdo`, etc.) unchanged.
 
 ### Stock banner / identity pins
 
-Update per Android build to match the stock phone's `uname -a`:
+Update per Android build to match the stock phone's `uname -a` (values below are for **`CP4A.261205.008.B2`**):
 
 - `common/scripts/setlocalversion`: hardcode final output line:
   ```sh
-  echo "6.12.81-android16-6-gf5369e7496cb-ab16467452-4k"
+  echo "6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k"
   ```
 - `common/init/Makefile`:
   ```make
   build-version = 1
-  build-timestamp = Tue Sep 29 05:42:29 UTC 2026
+  build-timestamp = Tue Oct 13 03:15:38 UTC 2026
   ```
 - `build/kernel/kleaf/impl/kernel_env.bzl`: add next to `KBUILD_BUILD_USER=kleaf`:
   ```sh
@@ -133,10 +133,17 @@ in `KernelSU-Next/kernel/`:
   match the 6.12 call sites; align `ksu_handle_sys_read(unsigned int fd)`.
 - **`ksu_late_loaded`:** restored; `ksu_app_profile_init`: not restored.
 
-TODO: export clean, reviewed `.patch` files for the `KernelSU-Next` bridge and
-`common/` manual fixes (currently stored only in the local working trees, 2,125
-insertions across 32 files in `common/` and 626 insertions / 671 deletions
-across 28 files in `KernelSU-Next/`).
+Reviewed `.patch` files live in [`patches/`](../patches/) (apply order and base
+commits in [`patches/README.md`](../patches/README.md)):
+
+1. `0001-common-ksu-fragment-and-wifi-protect-list.patch`
+2. `0002-common-susfs-gki-6.12.patch`
+3. `0003-common-stock-banner-pins.patch`
+4. `0004-kernelsu-next-susfs-bridge-v3.4.2.patch`
+
+Copy [`configs/ksu.fragment`](../configs/ksu.fragment) into
+`common/arch/arm64/configs/ksu.fragment` before applying `0001` (the fragment
+file itself is not embedded in the patch).
 
 ### Files intentionally left unchanged
 

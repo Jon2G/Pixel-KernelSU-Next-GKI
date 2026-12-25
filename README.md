@@ -14,8 +14,9 @@ one release per build, tagged `v<kernel>-ksu<version>-susfs<version>`
 | Item | Value |
 | --- | --- |
 | Device | Pixel 11 Pro XL (`kodiak`) |
-| Android build | `CP4A.261105.040.D1` (`16731845`, SPL `2026-11-05`) |
-| Kernel | `6.12.81-android16-6-gf5369e7496cb-ab16467452-4k` |
+| Android build | `CP4A.261205.008.B2` (`16937301`, SPL `2026-12-05`) |
+| Bootloader | `spacecraft-17.4-16778810` |
+| Kernel | `6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k` |
 | KernelSU-Next | `v3.4.2` (`4c706b59`, version `33355`, UAPI 5, built-in GKI2) |
 | SUSFS | `v2.4.0` (`gki-android16-6.12-dev` @ `c17228c8`) |
 | Partition flashed | `boot` (active slot only) |
@@ -32,8 +33,9 @@ kernel for that patch level.
 1. Prepare the host and sync `common-android16-6.12-sp` pinned to the stock
    kernel commit. See [docs/build-guide.md](docs/build-guide.md).
 2. Integrate KernelSU-Next, SUSFS, `configs/ksu.fragment`, the stock banner
-   pins, and the `protected_module_names_list` fix. See
-   [docs/patches-and-config.md](docs/patches-and-config.md).
+   pins, and the `protected_module_names_list` fix via
+   [patches/](patches/) (apply order in [patches/README.md](patches/README.md)).
+   Details: [docs/patches-and-config.md](docs/patches-and-config.md).
 3. Build with Kleaf using `--lto=none` (required to keep Rust/binder/ashmem
    enabled):
 
@@ -46,6 +48,11 @@ kernel for that patch level.
    `fastboot boot`, and flash `boot` on the active slot only. See
    [docs/flashing-and-recovery.md](docs/flashing-and-recovery.md).
 5. Verify root and SUSFS after boot using `scripts/verify-device.sh`.
+
+## Agent / rebuild entry points
+
+- [AGENTS.md](AGENTS.md) — hard flash/build agreements for future agents
+- [patches/](patches/) — reviewed apply-order diffs for `common/` and KernelSU-Next (`patches/README.md`)
 
 ## Documentation
 
@@ -60,8 +67,9 @@ kernel for that patch level.
 ## Helper scripts
 
 - `scripts/verify-device.sh` — read-only post-boot verification via `adb`
-- `scripts/migrate-ksu.sh` — migrate KernelSU-Next modules, profiles, settings, and LSPosed state from an older rooted device (dry-run by default; requires `--apply`)
-- `scripts/migrate-config/` — template configuration files used by `migrate-ksu.sh`
+
+Root module backup / library / reinstall across devices is **not** part of this
+repo — use [RootModuleVault](https://github.com/Jon2G/RootModuleVault).
 
 ## What you must supply locally
 
@@ -69,7 +77,7 @@ kernel for that patch level.
 - Official Google factory zip and full OTA zip matching the installed patch level
 - Spoofed KernelSU-Next manager APK matching the built kernel version/UAPI
 - `magiskboot` (or equivalent boot image unpack/repack tool)
-- Device serial numbers exported via environment variables when using `scripts/`
+- Device serial when using `scripts/verify-device.sh` (`SERIAL=…`)
 
 ## Disclaimer
 
