@@ -66,15 +66,17 @@ re-discovering fixes from local workarea notes.
 | [docs/patches-and-config.md](docs/patches-and-config.md) | Config fragment, apply order for `patches/` |
 | [docs/flashing-and-recovery.md](docs/flashing-and-recovery.md) | OTA order, flash rules, rollback |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Build/runtime failures, Wi-Fi, modules/LSPosed |
-| [docs/history.md](docs/history.md) | Known-good checksums for `CP4A.261105.040.D1` |
+| [docs/history.md](docs/history.md) | Known-good checksums for `CP4A.261205.008.B2` and prior builds |
 | [patches/README.md](patches/README.md) | Patch apply order and base commits |
 
-## Current verified pins (`CP4A.261105.040.D1`)
+## Current verified pins (`CP4A.261205.008.B2`)
 
 - GKI manifest: `common-android16-6.12-sp`
-- `kernel/common`: `f5369e7496cb231d2b41cbca078b8b69160ac22d`
-- Stock uname: `6.12.81-android16-6-gf5369e7496cb-ab16467452-4k`
-- KernelSU-Next: `v3.4.2` (`4c706b59`), version `33355`, UAPI `5`
+- `kernel/common`: `da51e9e59a3c22ef95609bd38cbf50064ae62f45`
+- Stock uname: `6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k`
+- Stock banner timestamp: `Tue Oct 13 03:15:38 UTC 2026` (`kleaf@build-host`, Clang `r536225` / `14043575`)
+- Bootloader: `spacecraft-17.4-16778810`
+- KernelSU-Next: `v3.4.2` (`4c706b5938665866ebe16944a481a7b91e3396af`), version `33355`, UAPI `5`
 - SUSFS: `gki-android16-6.12-dev` @ `c17228c8`, `v2.4.0`
 
 Build command:

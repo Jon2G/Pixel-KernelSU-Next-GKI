@@ -14,8 +14,9 @@ one release per build, tagged `v<kernel>-ksu<version>-susfs<version>`
 | Item | Value |
 | --- | --- |
 | Device | Pixel 11 Pro XL (`kodiak`) |
-| Android build | `CP4A.261105.040.D1` (`16731845`, SPL `2026-11-05`) |
-| Kernel | `6.12.81-android16-6-gf5369e7496cb-ab16467452-4k` |
+| Android build | `CP4A.261205.008.B2` (`16937301`, SPL `2026-12-05`) |
+| Bootloader | `spacecraft-17.4-16778810` |
+| Kernel | `6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k` |
 | KernelSU-Next | `v3.4.2` (`4c706b59`, version `33355`, UAPI 5, built-in GKI2) |
 | SUSFS | `v2.4.0` (`gki-android16-6.12-dev` @ `c17228c8`) |
 | Partition flashed | `boot` (active slot only) |

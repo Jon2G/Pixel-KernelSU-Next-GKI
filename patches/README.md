@@ -1,14 +1,17 @@
 # Patches
 
-Reviewed working-tree diffs exported from the verified `CP4A.261105.040.D1`
-build. Apply against the pinned bases below. Do not commit these changes back
-into the upstream GKI / KernelSU-Next trees unless you intentionally fork them.
+Reviewed working-tree diffs exported from the verified `CP4A.261205.008.B2`
+build (originally created for `CP4A.261105.040.D1`; `0001`, `0002`, and `0004`
+applied cleanly onto `da51e9e59a3c` with zero rejects, and `0003` was re-pinned
+to the December stock banner). Apply against the pinned bases below. Do not
+commit these changes back into the upstream GKI / KernelSU-Next trees unless
+you intentionally fork them.
 
 ## Base commits
 
 | Tree | Path in `$TREE` | Base |
 | --- | --- | --- |
-| `kernel/common` | `common/` | `f5369e7496cb231d2b41cbca078b8b69160ac22d` |
+| `kernel/common` | `common/` | `da51e9e59a3c22ef95609bd38cbf50064ae62f45` (`CP4A.261205.008.B2`, Dec 2026) |
 | `kernel/build` (Kleaf) | `build/kernel/` | whatever `repo sync` fetched for `common-android16-6.12-sp` (banner pin is a one-line host export) |
 | KernelSU-Next | `KernelSU-Next/` | tag `v3.4.2` (`4c706b5938665866ebe16944a481a7b91e3396af`) |
 | SUSFS sources | copied into `common/` | `susfs4ksu` `gki-android16-6.12-dev` @ `c17228c8` |
@@ -19,7 +22,7 @@ into the upstream GKI / KernelSU-Next trees unless you intentionally fork them.
 
 Before patches:
 
-1. `repo init` / `repo sync` and pin `common` to `f5369e7496cb…`.
+1. `repo init` / `repo sync` and pin `common` to `da51e9e59a3c22ef95609bd38cbf50064ae62f45`.
 2. Clone KernelSU-Next at `v3.4.2` and symlink:
    `ln -sfn ../../KernelSU-Next/kernel "$TREE/common/drivers/kernelsu"`.
 3. Copy the canonical fragment from this repo:
@@ -57,4 +60,4 @@ patch -p1 < /path/to/Pixel-KernelSU-Next-GKI/patches/0004-kernelsu-next-susfs-br
 - Do not install the release LKM or the Pixel 10 `susfs4ksu` v2.3.0 module zip.
 - Re-pin banner strings in `0003` (or edit the files directly) when moving to a
   new monthly build; the hard-coded uname and timestamp in this export are for
-  `CP4A.261105.040.D1` only.
+  `CP4A.261205.008.B2` only.

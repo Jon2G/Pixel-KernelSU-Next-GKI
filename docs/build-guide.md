@@ -49,26 +49,27 @@ Obtain `magiskboot` from a Magisk release (copy MagiskBoot / extract
 `prebuilts/clang/host/linux-x86/` also contains `clang-r547379` from the sync;
 the stock `CP4A.261105.040.D1` banner matches `clang-r536225` (`14043575`).
 
-## Sources (CP4A.261105.040.D1)
+## Sources (`CP4A.261205.008.B2` — current)
 
 | Item | Value |
 | --- | --- |
-| Android build | `CP4A.261105.040.D1` / incremental `16731845` |
-| Fingerprint | `google/kodiak/kodiak:17/CP4A.261105.040.D1/16731845:user/release-keys` |
-| Security patch level | `2026-11-05` |
-| Bootloader | `spacecraft-17.4-16729013` |
+| Android build | `CP4A.261205.008.B2` / incremental `16937301` |
+| Fingerprint | `google/kodiak/kodiak:17/CP4A.261205.008.B2/16937301:user/release-keys` |
+| Security patch level | `2026-12-05` |
+| Bootloader | `spacecraft-17.4-16778810` |
+| Radio | `a900a-QPR_261007-261007-M-16537144` |
 | GKI manifest | `common-android16-6.12-sp` (`repo init -u https://android.googlesource.com/kernel/manifest -b common-android16-6.12-sp`) |
-| `kernel/common` | `f5369e7496cb231d2b41cbca078b8b69160ac22d` (pinned, not branch tip) |
-| Stock `uname -r` | `6.12.81-android16-6-gf5369e7496cb-ab16467452-4k` |
-| Stock banner | `#1 SMP PREEMPT Tue Sep 29 05:42:29 UTC 2026` (`kleaf@build-host`) |
-| KernelSU-Next | `https://github.com/KernelSU-Next/KernelSU-Next.git` tag `v3.4.2` (`4c706b59`), commit count `3355`, version **`33355`**, UAPI `5` |
+| `kernel/common` | `da51e9e59a3c22ef95609bd38cbf50064ae62f45` (pinned, not branch tip) |
+| Stock `uname -r` | `6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k` |
+| Stock banner | `#1 SMP PREEMPT Tue Oct 13 03:15:38 UTC 2026` (`kleaf@build-host`) |
+| KernelSU-Next | `https://github.com/KernelSU-Next/KernelSU-Next.git` tag `v3.4.2` (`4c706b5938665866ebe16944a481a7b91e3396af`), commit count `3355`, version **`33355`**, UAPI `5` |
 | SUSFS | `https://gitlab.com/simonpunk/susfs4ksu.git` branch `gki-android16-6.12-dev` @ `c17228c8`, `SUSFS_VERSION` **`v2.4.0`** |
 | Manager APK | `KernelSU_Next_v3.4.2-spoofed_33355-release.apk` (supplied locally) |
 | Manager cert | size `0x3e6`, sha256 `79e590113c4c4c0c222978e413a5faa801666957b1212a328e46c00c69821bf7` |
 
-Do not use October `kodiak` images if your bootloader is already on
-`spacecraft-17.4-16729013`; October images ship an older bootloader
-(`spacecraft-17.4-16262255`).
+Do not use October (`spacecraft-17.4-16262255`) or November (`spacecraft-17.4-16729013`) `kodiak` images if your bootloader is already on `spacecraft-17.4-16778810`.
+
+Previous `CP4A.261105.040.D1` pins (for reference): `kernel/common` `f5369e7496cb231d2b41cbca078b8b69160ac22d`, `uname -r` `6.12.81-android16-6-gf5369e7496cb-ab16467452-4k`, `#1 SMP PREEMPT Tue Sep 29 05:42:29 UTC 2026`. Only 6 upstream files changed between `f5369e7496cb` and `da51e9e59a3c` (none overlapping KSU/SUSFS patches).
 
 ## Step-by-step build
 

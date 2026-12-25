@@ -10,9 +10,9 @@
 ## SUSFS
 
 - Upstream repo: `https://gitlab.com/simonpunk/susfs4ksu.git`
-- Branch / commit: `gki-android16-6.12-dev` @ `c17228c8`
+- Branch / commit: `gki-android16-6.12-dev` @ `c17228c8` (`64f93f0` also checked on Dec 25 — carries a 1,597-line `10_enable_susfs_for_ksu.patch` sync with Dec 13 `tiann/KernelSU` ahead of KernelSU-Next `v3.4.2`, so held at `c17228c8` until the next KernelSU-Next release)
 - `SUSFS_VERSION`: `v2.4.0` (compiled into `fs/susfs.c` / `include/linux/susfs.h`)
-- Do **not** install the Pixel 10 userspace `susfs4ksu` module zip (`v2.3.0-R28`) on `kodiak`; no userspace SUSFS module is currently installed on `kodiak`. A `v2.4.0`-compatible userspace module has not been adopted yet (known open).
+- Do **not** install the Pixel 10 userspace `susfs4ksu` module zip (`v2.3.0-R28`) on `kodiak`. On `CP4A.261205.008.B2`, `susfs4ksu` `v2.4.0-R28` (`versionCode=105002028`) is installed and active (`status: ✅ SuS ඞ`).
 
 ## Kernel configuration
 
@@ -72,16 +72,16 @@ targets (`kernel_aarch64_16k`, `kernel_aarch64_autofdo`, etc.) unchanged.
 
 ### Stock banner / identity pins
 
-Update per Android build to match the stock phone's `uname -a`:
+Update per Android build to match the stock phone's `uname -a` (values below are for **`CP4A.261205.008.B2`**):
 
 - `common/scripts/setlocalversion`: hardcode final output line:
   ```sh
-  echo "6.12.81-android16-6-gf5369e7496cb-ab16467452-4k"
+  echo "6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k"
   ```
 - `common/init/Makefile`:
   ```make
   build-version = 1
-  build-timestamp = Tue Sep 29 05:42:29 UTC 2026
+  build-timestamp = Tue Oct 13 03:15:38 UTC 2026
   ```
 - `build/kernel/kleaf/impl/kernel_env.bzl`: add next to `KBUILD_BUILD_USER=kleaf`:
   ```sh

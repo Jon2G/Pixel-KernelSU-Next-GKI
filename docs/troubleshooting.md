@@ -17,7 +17,8 @@
 
 - **Cause:** `kernel_aarch64` in `common/BUILD.bazel` sets `protected_module_names_list`, turning into `CONFIG_MODULE_SIG_PROTECT_LIST`. Unsigned vendor Wi-Fi modules exporting protected symbols fail to load with `-EACCES`.
 - **Fix:** Remove `protected_module_names_list` from `kernel_aarch64` only, rebuild with `--lto=none`, verify `CONFIG_MODULE_SIG_PROTECT_LIST=""`, and reflash `boot`.
-- **Status on `CP4A.261105.040.D1`:** Wi-Fi confirmed working. Mobile data not yet tested (no SIM inserted during post-wipe check).
+- **Status on `CP4A.261205.008.B2`:** Both Wi-Fi and mobile data (`TELCEL` LTE band 66, voice + data `IN_SERVICE` with carrier aggregation on SIM slot 1) confirmed working.
+- **Status on `CP4A.261105.040.D1`:** Wi-Fi confirmed working. Mobile data was untested (no SIM inserted during post-wipe check).
 
 ### `adb` drops or prints `error: closed`
 
